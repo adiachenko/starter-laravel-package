@@ -1,0 +1,63 @@
+{
+    "name": "vendor-slug/package-slug",
+    "description": "Laravel package skeleton",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "illuminate/contracts": "^12.0||^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.30",
+        "orchestra/testbench": "^10.0||^11.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "rector/rector": "^2.3",
+        "driftingly/rector-laravel": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "VendorName\\PackageName\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "VendorName\\PackageName\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "VendorName\\PackageName\\PackageNameServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "configure": "php configure.php",
+        "test": "pest --compact --parallel",
+        "format": [
+            "pint --parallel",
+            "npm run format"
+        ],
+        "format:check": [
+            "pint --test --parallel",
+            "npm run format:check"
+        ],
+        "analyse": "phpstan",
+        "refactor": "rector",
+        "mutate": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --mutate --everything --covered-only"
+        ],
+        "coverage": "pest --coverage",
+        "coverage:herd": "herd coverage ./vendor/bin/pest --coverage"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

@@ -1,0 +1,2 @@
+providers:
+  - VendorName\PackageName\PackageNameServiceProvider
