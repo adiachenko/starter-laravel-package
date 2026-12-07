@@ -8,7 +8,7 @@
 
 A starting point for building Laravel packages with modern defaults:
 
-- PHP `8.4` and `8.5`
+- PHP >= `8.4`
 - Laravel `12` and `13`
 - Pest + Orchestra Testbench for package testing
 - Pint, PHPStan, and Rector for quality checks
@@ -135,9 +135,9 @@ ln -s ../.agents/skills .claude/skills
 
 ## Editor Setup (Optional)
 
-### VSCode/Cursor
+### VSCode
 
-VSCode and Cursor automatically load the shared configuration from `.vscode/` and suggest the recommended extensions for installation. The config does not prescribe a PHP language server, so install whichever extension you prefer.
+VSCode automatically loads the shared configuration from `.vscode/` and suggest the recommended extensions for installation. The config does not prescribe a PHP language server, so install whichever extension you prefer.
 
 ### Zed
 
